@@ -3,7 +3,7 @@ import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { ArrowRight, Download, MapPin, Target } from 'lucide-react';
 import { Profile } from '../data/cvData';
 import { CountUp } from './ui/Motion';
-import { SocialIcon } from './ui/SocialIcon';
+import { SocialLinks } from './ui/SocialIcon';
 
 interface HeroProps {
   profile: Profile;
@@ -29,7 +29,7 @@ const RotatingRole: React.FC<{ roles: string[] }> = ({ roles }) => {
   }, [roles.length]);
 
   return (
-    <span className="relative block h-9 overflow-hidden sm:h-10">
+    <span className="relative block min-h-[3.5rem] sm:min-h-[2.5rem]">
       <AnimatePresence mode="wait">
         <motion.span
           key={roles[index]}
@@ -37,7 +37,7 @@ const RotatingRole: React.FC<{ roles: string[] }> = ({ roles }) => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -28, opacity: 0 }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="absolute inset-0 block whitespace-nowrap text-xl font-semibold text-accent sm:text-2xl"
+          className="absolute inset-x-0 top-0 block text-lg font-semibold text-accent sm:text-2xl"
         >
           {roles[index]}
         </motion.span>
@@ -135,22 +135,8 @@ export const Hero: React.FC<HeroProps> = ({ profile, onPrintCV }) => {
             </motion.button>
           </motion.div>
 
-          <motion.div variants={item} className="no-print flex items-center gap-2.5 pt-1">
-            {profile.socials.map((social) => (
-              <motion.a
-                key={social.id}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                title={social.label}
-                whileHover={{ y: -3, scale: 1.08 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 transition-colors duration-300 hover:border-forest hover:text-forest dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
-              >
-                <SocialIcon id={social.id} className="h-[18px] w-[18px]" />
-              </motion.a>
-            ))}
+          <motion.div variants={item} className="no-print pt-1">
+            <SocialLinks socials={profile.socials} />
           </motion.div>
         </motion.div>
 
@@ -182,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onPrintCV }) => {
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                   <div>
                     <p className="text-[11px] uppercase tracking-wider text-zinc-500">ubicación</p>
-                    <p className="text-zinc-800 dark:text-zinc-200">CDMX, México</p>
+                    <p className="text-zinc-800 dark:text-zinc-200">{profile.location}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">

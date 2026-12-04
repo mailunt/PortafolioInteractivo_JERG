@@ -14,7 +14,7 @@ export const Projects: React.FC<{ projects: Project[] }> = ({ projects }) => (
       />
       <div className="grid gap-6 md:grid-cols-2 print:block print:space-y-2">
         {projects.map((project, i) => (
-          <Reveal key={project.id} delay={i * 0.12}>
+          <Reveal key={project.id} delay={i * 0.12} className="h-full">
             <GlowCard className="flex h-full flex-col p-6 sm:p-8">
               <div className="no-print mb-5 flex items-center justify-between gap-3">
                 <span className="badge border-forest/30 bg-forest/10 text-forest dark:border-emerald-400/25 dark:bg-forest/40 dark:text-emerald-300">

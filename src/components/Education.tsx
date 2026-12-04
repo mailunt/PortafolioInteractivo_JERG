@@ -66,7 +66,7 @@ export const Education: React.FC<{ education: EducationData }> = ({ education })
                 <ExternalLink className="h-4 w-4" />
               </motion.a>
               <p className="print-only mt-0.5 hidden font-mono text-[9.5px]">
-                Credly: credly.com/users/jose-emilio-rodal-galicia
+                Credly: {credlyUrl.replace(/^https?:\/\/(www\.)?/, '')}
               </p>
             </GlowCard>
           </Reveal>

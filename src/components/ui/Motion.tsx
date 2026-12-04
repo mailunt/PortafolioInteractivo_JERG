@@ -44,7 +44,7 @@ export const GlowCard: React.FC<GlowCardProps> = ({ children, className = '' }) 
         aria-hidden="true"
         className="glow-layer no-print pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
-      <div className="relative h-full">{children}</div>
+      <div className="relative flex h-full flex-col">{children}</div>
     </motion.div>
   );
 };

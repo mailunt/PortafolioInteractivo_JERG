@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Download, Mail } from 'lucide-react';
 import { Profile } from '../data/cvData';
 import { Reveal } from './ui/Motion';
-import { SocialIcon } from './ui/SocialIcon';
+import { SocialLinks } from './ui/SocialIcon';
 
 interface ContactProps {
   profile: Profile;
@@ -12,8 +12,12 @@ interface ContactProps {
 
 export const Contact: React.FC<ContactProps> = ({ profile, onPrintCV }) => {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const handleCopy = async () => {
+    let ok = true;
     try {
       await navigator.clipboard.writeText(profile.email);
     } catch {
@@ -21,11 +25,13 @@ export const Contact: React.FC<ContactProps> = ({ profile, onPrintCV }) => {
       ta.value = profile.email;
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      ok = document.execCommand('copy');
       document.body.removeChild(ta);
     }
+    if (!ok) return;
+    window.clearTimeout(timer.current);
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+    timer.current = window.setTimeout(() => setCopied(false), 2200);
   };
 
   return (
@@ -79,22 +85,7 @@ export const Contact: React.FC<ContactProps> = ({ profile, onPrintCV }) => {
                 </motion.button>
               </div>
 
-              <div className="flex items-center gap-2.5 pt-2">
-                {profile.socials.map((s) => (
-                  <motion.a
-                    key={s.id}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    title={s.label}
-                    whileHover={{ y: -3, scale: 1.08 }}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-300 bg-white/80 text-zinc-600 transition-colors duration-300 hover:border-forest hover:text-forest dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
-                  >
-                    <SocialIcon id={s.id} className="h-[18px] w-[18px]" />
-                  </motion.a>
-                ))}
-              </div>
+              <SocialLinks socials={profile.socials} className="pt-2" />
             </div>
           </div>
         </Reveal>
