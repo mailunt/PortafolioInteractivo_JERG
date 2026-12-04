@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  code,
+  pre {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  ::selection {
+    background: rgba(0, 68, 27, 0.35);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-zinc-200 bg-white shadow-sm shadow-zinc-900/[0.03]
+      transition-all duration-300
+      hover:border-forest/40
+      dark:border-zinc-800/80 dark:bg-zinc-900/70 dark:shadow-none dark:hover:border-emerald-500/40;
+  }
+
+  .text-accent {
+    @apply text-forest dark:text-emerald-400;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-forest dark:text-emerald-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-forest px-5 py-3
+      text-sm font-semibold text-white shadow-lg shadow-forest/25 ring-1 ring-inset ring-emerald-400/20
+      transition-all duration-300 hover:bg-[#005a24] hover:shadow-forest/40;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-zinc-300 bg-white px-5 py-3
+      text-sm font-semibold text-zinc-800 transition-all duration-300
+      hover:border-forest hover:text-forest
+      dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-100 px-2.5 py-1 font-mono text-xs
+      text-zinc-700 transition-colors duration-300
+      dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-300;
+  }
+
+  .badge-hover {
+    @apply hover:border-forest/50 hover:bg-forest/5 hover:text-forest
+      dark:hover:border-emerald-400/50 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300;
+  }
+
+  .icon-box {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-forest/20 bg-forest/10
+      text-forest dark:border-emerald-400/20 dark:bg-forest/40 dark:text-emerald-400;
+  }
+
+  .glow-layer {
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(16, 185, 129, 0.13),
+      transparent 60%
+    );
+  }
+}
+
+/* ==========================================================================
+   MODO IMPRESIÓN — CV formal de una sola hoja
+   ========================================================================== */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 9mm 11mm;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #18181b !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Anula estados iniciales/transformaciones de framer-motion */
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-only-flex {
+    display: flex !important;
+  }
+
+  .card {
+    background: #ffffff !important;
+    border: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .badge {
+    background: #f4f4f5 !important;
+    border: 1px solid #d4d4d8 !important;
+    color: #27272a !important;
+    padding: 0 5px !important;
+    font-size: 9px !important;
+  }
+
+  .text-accent,
+  .eyebrow {
+    color: #00441B !important;
+  }
+
+  .icon-box {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #09090b !important;
+  }
+
+  p,
+  li,
+  span {
+    color: #27272a;
+  }
+
+  section {
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+  }
+
+  .break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
