@@ -8,7 +8,10 @@ export const Education: React.FC<{ education: EducationData }> = ({ education })
   const { degree, certifications, credlyUrl } = education;
 
   return (
-    <section id="educacion" className="scroll-mt-24 py-16 sm:py-20">
+    <section
+      id="educacion"
+      className="scroll-mt-24 border-t border-zinc-200/70 py-16 dark:border-zinc-800/70 sm:py-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="05 · Formación" title="Educación y certificaciones" />
         <div className="grid gap-5 lg:grid-cols-2 print:block print:space-y-1.5">

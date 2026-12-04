@@ -11,7 +11,10 @@ const icons: Record<SkillCategory['icon'], React.ReactNode> = {
 };
 
 export const Skills: React.FC<{ skillCategories: SkillCategory[] }> = ({ skillCategories }) => (
-  <section id="habilidades" className="scroll-mt-24 py-16 sm:py-20">
+  <section
+    id="habilidades"
+    className="scroll-mt-24 border-t border-zinc-200/70 py-16 dark:border-zinc-800/70 sm:py-20"
+  >
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <SectionHeading eyebrow="04 · Stack" title="Habilidades técnicas" />
       <div className="grid gap-5 md:grid-cols-2 print:grid-cols-2 print:gap-2">

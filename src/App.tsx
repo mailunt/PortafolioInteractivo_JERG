@@ -45,7 +45,11 @@ export const App: React.FC = () => {
           <Hero profile={cvData.profile} onPrintCV={handlePrintCV} />
           <About about={cvData.about} />
           <Projects projects={cvData.projects} />
-          <Services services={cvData.services} />
+          <Services
+            services={cvData.services}
+            processSteps={cvData.processSteps}
+            whatsappUrl={cvData.profile.whatsappUrl}
+          />
           <Skills skillCategories={cvData.skillCategories} />
           <Education education={cvData.education} />
           <Contact profile={cvData.profile} onPrintCV={handlePrintCV} />

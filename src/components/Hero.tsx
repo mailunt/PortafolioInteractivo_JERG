@@ -98,7 +98,11 @@ export const Hero: React.FC<HeroProps> = ({ profile, onPrintCV }) => {
           <div className="print-only-flex hidden flex-wrap gap-x-3 gap-y-0.5 font-mono text-[9.5px]">
             <span>{profile.location}</span>
             <span>·</span>
+            <span>Tel: {profile.phone}</span>
+            <span>·</span>
             <span>{profile.email}</span>
+            <span>·</span>
+            <span>{profile.studioUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
             {profile.socials.map((s) => (
               <span key={s.id}>
                 · {s.label}: {s.url.replace(/^https?:\/\/(www\.)?/, '')}

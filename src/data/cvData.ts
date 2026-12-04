@@ -22,7 +22,12 @@ export interface Profile {
   username: string;
   location: string;
   email: string;
+  phone: string;
+  whatsappUrl: string;
+  studioName: string;
+  studioUrl: string;
   availability: string;
+  responseSla: string;
   roles: string[];
   printHeadline: string;
   summary: string;
@@ -36,6 +41,9 @@ export interface About {
   paragraph: string;
   university: string;
   campus: string;
+  studioName: string;
+  studioRole: string;
+  studioUrl: string;
 }
 
 export interface Project {
@@ -46,7 +54,9 @@ export interface Project {
   description: string;
   highlights: string[];
   stack: string[];
+  liveUrl?: string;
   repoUrl?: string;
+  children?: Project[];
 }
 
 export interface Service {
@@ -54,6 +64,12 @@ export interface Service {
   title: string;
   description: string;
   icon: 'layout' | 'qr' | 'wrench';
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
 }
 
 export interface SkillCategory {
@@ -89,6 +105,7 @@ export interface CVData {
   about: About;
   projects: Project[];
   services: Service[];
+  processSteps: ProcessStep[];
   skillCategories: SkillCategory[];
   education: Education;
 }
@@ -109,21 +126,27 @@ export const cvData: CVData = {
     username: '@mailunt',
     location: 'Ciudad de México (CDMX), México',
     email: 'milo.rodal@gmail.com',
+    phone: '55 8574 5091',
+    whatsappUrl:
+      'https://wa.me/525585745091?text=Hola%20Emilio%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto.',
+    studioName: 'LM Studio',
+    studioUrl: 'https://www.lmstudiocode.com/',
     availability: 'Disponible para proyectos freelance y prácticas profesionales',
+    responseSla: 'Respuesta en menos de 24 horas',
     roles: [
       'Frontend & Full-Stack Developer',
+      'Co-fundador en LM Studio',
       'Estudiante de Ingeniería de Software',
-      'Consultor Web',
     ],
     printHeadline:
-      'Estudiante de Ingeniería en Desarrollo de Software | Frontend & Full-Stack Developer',
+      'Estudiante de Ingeniería en Desarrollo de Software | Frontend & Full-Stack Developer · Co-fundador en LM Studio',
     summary:
-      'Construyo interfaces web limpias, modernas y responsivas con React y TypeScript, y las respaldo con arquitectura backend, bases de datos y automatización. Mi enfoque está en el Desarrollo Frontend, la Inteligencia Artificial y la Ciberseguridad.',
+      'Construyo interfaces web limpias, modernas y responsivas con React y TypeScript, respaldadas por arquitectura backend, bases de datos y automatización. Co-fundador de LM Studio, con enfoque en Desarrollo Frontend, Inteligencia Artificial y Ciberseguridad.',
     focusAreas: ['IA', 'Ciberseguridad', 'Frontend'],
     mainStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Java', 'Python'],
     metrics: [
       { label: 'Semestre en curso', value: 3 },
-      { label: 'Proyectos destacados', value: 2 },
+      { label: 'Proyectos publicados', value: 7 },
       { label: 'Certificaciones', value: 3 },
       { label: 'Pruebas unitarias', value: 32 },
     ],
@@ -144,64 +167,166 @@ export const cvData: CVData = {
 
   about: {
     paragraph:
-      'Estudiante de 3er semestre de Ingeniería en Desarrollo de Software en la Universidad Tecmilenio (Campus Ferrería). Enfocado en construir interfaces web limpias, modernas y responsivas con React y TypeScript, complementando el frontend con arquitectura backend, bases de datos y automatización. Con fuerte interés en especializarme en Inteligencia Artificial, Ciberseguridad y Desarrollo Frontend, además de brindar soluciones digitales a negocios locales de forma independiente.',
+      'Estudiante de 3er semestre de Ingeniería en Desarrollo de Software en la Universidad Tecmilenio (Campus Ferrería) y co-fundador de LM Studio, estudio de software e inteligencia artificial en Ciudad de México. Enfocado en construir interfaces web limpias, sistemas a medida y automatizaciones con React y TypeScript, con fuerte interés en Inteligencia Artificial, Ciberseguridad y Desarrollo Frontend.',
     university: 'Universidad Tecmilenio',
     campus: 'Campus Ferrería',
+    studioName: 'LM Studio — Software & AI Agency',
+    studioRole: 'Co-fundador · Sitios, sistemas y automatizaciones',
+    studioUrl: 'https://www.lmstudiocode.com/',
   },
 
   projects: [
     {
+      id: 'lm-studio',
+      title: 'LM Studio',
+      subtitle: 'Software & AI Agency — Estudio de Desarrollo a Medida',
+      category: 'Proyecto Principal · Estudio Propio',
+      description:
+        'Estudio de desarrollo de software e inteligencia artificial en Ciudad de México. Diseñamos, construimos y mantenemos sitios de alto impacto, sistemas internos y automatizaciones a la medida para empresas en consultoría, legal, logística y consumo.',
+      highlights: [
+        'Trato directo con quienes diseñan y programan cada etapa',
+        'Alcance y costo definidos antes de iniciar el desarrollo',
+        'Primeras entregas funcionales en semanas y atención 24/7 a incidencias',
+      ],
+      stack: ['React', 'TypeScript', 'Framer Motion', 'Tailwind CSS', 'AI Integration'],
+      liveUrl: 'https://www.lmstudiocode.com/',
+      children: [
+        {
+          id: 'cvsmart',
+          title: 'CVSmart',
+          subtitle: 'Plataforma de Reclutamiento Impulsado por IA',
+          category: 'SaaS · IA & Producto',
+          description:
+            'Sistema en producción para filtrado y evaluación inteligente de currículums que optimiza procesos de selección mediante IA y panel administrativo.',
+          highlights: [
+            'Evaluación automatizada de candidatos con IA',
+            'Panel administrativo interactivo en producción',
+          ],
+          stack: ['React', 'TypeScript', 'AI Integration', 'Supabase', 'UI/UX'],
+          liveUrl: 'https://cvsmart-production.up.railway.app/',
+        },
+        {
+          id: 'mar-consulting',
+          title: 'MAR Strategic Consulting',
+          subtitle: 'Sitio Corporativo Interactivo 3D',
+          category: 'Consultoría Estratégica',
+          description:
+            'Presencia digital ejecutiva con escena 3D interactiva, carga rápida y estructura clara de servicios estratégicos.',
+          highlights: [
+            'Visualización interactiva con Three.js',
+            'Arquitectura comercial enfocada en conversión ejecutiva',
+          ],
+          stack: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
+          liveUrl: 'https://marstrategicconsulting.com/',
+        },
+        {
+          id: 'jano-consulting',
+          title: 'Jano Consulting',
+          subtitle: 'Firma Legal & Compliance',
+          category: 'Legal & Compliance',
+          description:
+            'Sitio profesional para firma legal y de cumplimiento normativo con gráficos 3D sutiles y contacto directo.',
+          highlights: [
+            'Identidad sobria adaptada al sector legal',
+            'Escena Three.js ligera y diseño responsivo',
+          ],
+          stack: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
+          liveUrl: 'https://jano-consulting.vercel.app/',
+        },
+        {
+          id: 'zari-logistica',
+          title: 'Servicios Logísticos ZARI',
+          subtitle: 'Operación y Logística Internacional',
+          category: 'Logística Internacional',
+          description:
+            'Plataforma informativa de servicios aduanales y transporte internacional diseñada para clarificar oferta operativa y captar prospectos.',
+          highlights: [
+            'Presentación estructurada de rutas y servicios logísticos',
+            'Optimización de velocidad y lectura en móvil',
+          ],
+          stack: ['HTML', 'CSS', 'JavaScript'],
+          liveUrl: 'https://logisticoszari.vercel.app/',
+        },
+        {
+          id: 'powergoms',
+          title: 'PowerGoms México',
+          subtitle: 'Sitio Digital para Marca de Consumo',
+          category: 'Marca de Consumo',
+          description:
+            'Landing comercial moderna orientada a exhibición de producto, identidad visual dinámica y contacto comercial.',
+          highlights: [
+            'Interfaz modular en React y TypeScript',
+            'Diseño adaptable enfocado en presentación de marca',
+          ],
+          stack: ['React', 'TypeScript', 'Tailwind CSS'],
+          liveUrl: 'https://powergoms-mx.vercel.app/',
+        },
+      ],
+    },
+    {
       id: 'lucky-track',
       title: 'Lucky Track',
       subtitle: 'Sistema de Control de Asistencia con QR Dinámico',
-      category: 'Full-Stack · Testing',
+      category: 'Ingeniería de Software · Full-Stack & Testing',
       description:
         'Plataforma web de registro de asistencia laboral mediante códigos QR dinámicos rotativos diseñados para evitar suplantación de identidad. Incluye validación en tiempo real y una suite de 32 pruebas unitarias automatizadas con Jest.',
       highlights: [
-        'QR rotativo anti-suplantación',
-        'Validación en tiempo real',
-        '32 pruebas unitarias con Jest',
+        'QR rotativo anti-suplantación con validación en tiempo real',
+        '32 pruebas unitarias automatizadas con Jest',
       ],
       stack: ['Node.js', 'Express', 'SQLite', 'HTML/CSS', 'Jest'],
       repoUrl: 'https://github.com/mailunt',
-    },
-    {
-      id: 'cvsmart',
-      title: 'CVSmart',
-      subtitle: 'Plataforma de Reclutamiento Automatizado (Concepto & UI)',
-      category: 'Producto · UI/UX',
-      description:
-        'Sistema conceptual de filtrado inteligente de currículums enfocado en optimizar procesos de selección. Incluye diseño de identidad visual, arquitectura de experiencia de usuario y prototipo interactivo de panel administrativo.',
-      highlights: [
-        'Identidad visual completa',
-        'Arquitectura de experiencia de usuario',
-        'Prototipo interactivo de panel administrativo',
-      ],
-      stack: ['Figma', 'React', 'TypeScript', 'UI/UX'],
     },
   ],
 
   services: [
     {
       id: 'landing-pages',
-      title: 'Desarrollo de Landing Pages',
+      title: 'Landing Pages & Desarrollo Web',
       description:
-        'Sitios web rápidos, responsivos y optimizados con diseño minimalista para negocios y marcas personales.',
+        'Sitios de presentación rápidos y aplicaciones web construidas alrededor de los procesos reales de tu negocio o marca personal.',
       icon: 'layout',
     },
     {
       id: 'digitalizacion',
-      title: 'Digitalización Comercial (Menús QR & NFC)',
+      title: 'Automatización & Digitalización (QR / IA)',
       description:
-        'Creación de menús digitales interactivos, tarjetas de presentación digitales y configuración de perfiles comerciales en Google Maps.',
+        'Conexión de herramientas para eliminar tareas manuales, menús digitales QR/NFC y optimización de perfiles en Google Maps.',
       icon: 'qr',
     },
     {
       id: 'soporte',
-      title: 'Optimización y Soporte de Software',
+      title: 'Soluciones a Medida & Soporte TI',
       description:
-        'Mantenimiento preventivo, limpieza de sistemas y optimización de rendimiento para equipos de cómputo.',
+        'Software específico cuando ninguna herramienta comercial cubre tu operación, además de mantenimiento y optimización de sistemas.',
       icon: 'wrench',
+    },
+  ],
+
+  processSteps: [
+    {
+      step: '01',
+      title: 'Descubrimiento',
+      description:
+        'Revisamos tu operación para detectar dónde se pierde tiempo y qué conviene resolver primero.',
+    },
+    {
+      step: '02',
+      title: 'Diseño',
+      description:
+        'Definimos alcance, arquitectura y costo antes de empezar a programar, para avanzar con claridad.',
+    },
+    {
+      step: '03',
+      title: 'Desarrollo',
+      description:
+        'Construimos mediante entregas semanales funcionales para revisar avances y ajustar el rumbo a tiempo.',
+    },
+    {
+      step: '04',
+      title: 'Lanzamiento',
+      description:
+        'Publicamos en producción, monitoreamos con usuarios reales y damos mantenimiento continuo.',
     },
   ],
 
