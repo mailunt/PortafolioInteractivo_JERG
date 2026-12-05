@@ -9,7 +9,7 @@ export const About: React.FC<{ about: AboutData }> = ({ about }) => (
     className="scroll-mt-24 border-t border-zinc-200/70 py-16 dark:border-zinc-800/70 sm:py-20"
   >
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <SectionHeading eyebrow="01 · Perfil" title="Sobre mí" />
+      <SectionHeading eyebrow="03 · Perfil" title="Sobre mí" />
       <div className="grid gap-5 lg:grid-cols-12 print:block">
         <Reveal className="lg:col-span-7 h-full">
           <GlowCard className="h-full p-6 sm:p-8">

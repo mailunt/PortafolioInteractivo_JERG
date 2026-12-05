@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { animate, motion, useInView } from 'framer-motion';
+import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -11,10 +11,10 @@ interface RevealProps {
 export const Reveal: React.FC<RevealProps> = ({ children, delay = 0, className = '' }) => (
   <motion.div
     className={className}
-    initial={{ opacity: 0, y: 24 }}
+    initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: '-80px' }}
-    transition={{ duration: 0.6, delay, ease: 'easeOut' }}
+    transition={{ duration: 0.45, delay, ease: 'easeOut' }}
   >
     {children}
   </motion.div>
@@ -62,11 +62,11 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 }) => (
   <Reveal className="mb-10 max-w-2xl print:mb-1.5">
     <p className="eyebrow no-print mb-3">{eyebrow}</p>
-    <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl print:border-b print:border-zinc-300 print:pb-0.5 print:text-[11px] print:uppercase print:tracking-widest">
+    <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl print:border-b print:border-zinc-900 print:pb-0.5 print:text-[10.5px] print:uppercase print:tracking-widest">
       {title}
     </h2>
     {description && (
-      <p className="no-print mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+      <p className="no-print mt-3 max-w-prose text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
         {description}
       </p>
     )}
@@ -76,17 +76,22 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 export const CountUp: React.FC<{ value: number }> = ({ value }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const [current, setCurrent] = useState(0);
+  const shouldReduce = useReducedMotion();
+  const [current, setCurrent] = useState(shouldReduce ? value : 0);
 
   useEffect(() => {
+    if (shouldReduce) {
+      setCurrent(value);
+      return;
+    }
     if (!inView) return;
     const controls = animate(0, value, {
-      duration: 1.4,
+      duration: 1.1,
       ease: 'easeOut',
       onUpdate: (v) => setCurrent(Math.round(v)),
     });
     return () => controls.stop();
-  }, [inView, value]);
+  }, [inView, value, shouldReduce]);
 
   return <span ref={ref}>{current}</span>;
 };

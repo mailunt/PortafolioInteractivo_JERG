@@ -1,16 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Download, Globe, Mail, MessageCircle } from 'lucide-react';
+import { Check, Copy, Mail, MessageCircle } from 'lucide-react';
 import { Profile } from '../data/cvData';
 import { Reveal } from './ui/Motion';
 import { SocialLinks } from './ui/SocialIcon';
 
 interface ContactProps {
   profile: Profile;
-  onPrintCV: () => void;
 }
 
-export const Contact: React.FC<ContactProps> = ({ profile, onPrintCV }) => {
+export const Contact: React.FC<ContactProps> = ({ profile }) => {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number>();
 
@@ -58,7 +57,7 @@ export const Contact: React.FC<ContactProps> = ({ profile, onPrintCV }) => {
               <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
                 Hablemos de tu proyecto.
               </h2>
-              <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
+              <p className="max-w-prose text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
                 Descríbenos qué necesitas resolver o si buscas colaborar en desarrollo de software.
                 Definir la arquitectura adecuada es parte de nuestro trabajo.
               </p>
@@ -75,54 +74,35 @@ export const Contact: React.FC<ContactProps> = ({ profile, onPrintCV }) => {
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp · {profile.phone}
                 </motion.a>
-                <motion.a
-                  href={`mailto:${profile.email}`}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="btn-secondary"
-                >
-                  <Mail className="h-4 w-4" />
-                  Enviar correo
-                </motion.a>
-                <motion.button
-                  type="button"
-                  onClick={handleCopy}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="btn-secondary"
-                >
-                  {copied ? (
-                    <Check className="h-4 w-4 text-emerald-500" />
-                  ) : (
-                    <Copy className="h-4 w-4" />
-                  )}
-                  <span className="font-mono text-xs sm:text-sm">{profile.email}</span>
-                </motion.button>
-                <motion.button
-                  type="button"
-                  onClick={onPrintCV}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="btn-secondary"
-                >
-                  <Download className="h-4 w-4" />
-                  Descargar CV (PDF)
-                </motion.button>
+
+                <div className="inline-flex overflow-hidden rounded-xl border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900/70">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 px-4 text-sm font-semibold text-zinc-800 transition-colors duration-200 hover:text-forest dark:text-zinc-200 dark:hover:text-emerald-300"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" />
+                    <span>Enviar correo</span>
+                    <span className="hidden font-mono text-xs text-zinc-500 dark:text-zinc-400 sm:inline">
+                      · {profile.email}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    aria-label="Copiar correo"
+                    title="Copiar correo"
+                    className="inline-flex h-11 w-11 items-center justify-center border-l border-zinc-300 text-zinc-600 transition-colors duration-200 hover:bg-zinc-100 hover:text-forest dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-emerald-300"
+                  >
+                    {copied ? (
+                      <Check className="h-4 w-4 text-emerald-500" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <SocialLinks socials={profile.socials} />
-                <motion.a
-                  href={profile.studioUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ y: -2 }}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 font-mono text-xs font-medium text-zinc-700 transition-colors duration-300 hover:border-forest hover:text-forest dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
-                >
-                  <Globe className="h-4 w-4 text-accent" />
-                  lmstudiocode.com
-                </motion.a>
-              </div>
+              <SocialLinks socials={profile.socials} className="pt-2" />
             </div>
           </div>
         </Reveal>

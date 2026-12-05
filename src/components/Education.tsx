@@ -45,16 +45,19 @@ export const Education: React.FC<{ education: EducationData }> = ({ education })
                   Insignias y certificaciones digitales
                 </h3>
               </div>
-              <ul className="space-y-2.5 print:space-y-0.5">
+              <ul className="space-y-2.5 print:list-disc print:space-y-0.5 print:pl-4">
                 {certifications.map((c) => (
                   <li
                     key={c.id}
-                    className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 transition-colors duration-300 hover:border-forest/40 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-emerald-400/40 print:border-0 print:bg-transparent print:p-0"
+                    className="print-flat flex flex-wrap items-baseline justify-between gap-x-3 rounded-xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 transition-colors duration-300 hover:border-forest/40 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-emerald-400/40 print:list-item"
                   >
-                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 print:text-[10px]">
+                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 print:text-[9.5px]">
                       {c.title}
                     </span>
-                    <span className="font-mono text-xs text-accent print:text-[9.5px]">{c.issuer}</span>
+                    <span className="hidden print:inline text-[9.5px]"> — </span>
+                    <span className="font-mono text-xs text-accent print:font-sans print:text-[9.5px]">
+                      {c.issuer}
+                    </span>
                   </li>
                 ))}
               </ul>

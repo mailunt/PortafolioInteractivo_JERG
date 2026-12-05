@@ -22,12 +22,12 @@ export const Services: React.FC<ServicesProps> = ({ services, processSteps, what
   >
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="03 · Servicios & Proceso"
+        eyebrow="02 · Servicios & Proceso"
         title="Soluciones digitales a la medida"
         description="Desarrollo de software y presencia digital con alcance y costos claros desde el primer día."
       />
 
-      <div className="grid gap-5 md:grid-cols-3 print:grid-cols-3 print:gap-3">
+      <div className="grid gap-5 md:grid-cols-3 print:grid-cols-1 print:gap-1">
         {services.map((service, i) => (
           <Reveal key={service.id} delay={i * 0.1} className="h-full">
             <GlowCard className="h-full p-6 print:p-0">

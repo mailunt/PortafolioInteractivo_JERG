@@ -20,6 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [hovered, setHovered] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       }
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) current = navigation[navigation.length - 1].href;
+      if (atBottom && navigation.length) current = navigation[navigation.length - 1].href;
       setActive(current);
     };
     onScroll();
@@ -43,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`no-print fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 ${
+      className={`no-print fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
           ? 'border-zinc-200/80 bg-zinc-50/80 shadow-sm dark:border-zinc-800/80 dark:bg-zinc-950/70'
           : 'border-transparent bg-zinc-50/40 dark:bg-zinc-950/30'
@@ -62,20 +63,27 @@ export const Navbar: React.FC<NavbarProps> = ({
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
+        <nav
+          className="hidden items-center gap-1 lg:flex"
+          aria-label="Navegación principal"
+          onMouseLeave={() => setHovered(null)}
+        >
           {navigation.map((item) => {
-            const isActive = active === item.href;
+            const isHighlighted = (hovered ?? active) === item.href;
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-300 ${
-                  isActive
+                onMouseEnter={() => setHovered(item.href)}
+                onFocus={() => setHovered(item.href)}
+                onBlur={() => setHovered(null)}
+                className={`relative whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                  isHighlighted
                     ? 'text-forest dark:text-emerald-300'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
-                {isActive && (
+                {isHighlighted && (
                   <motion.span
                     layoutId="nav-active-pill"
                     className="absolute inset-0 -z-10 rounded-lg bg-forest/10 ring-1 ring-forest/20 dark:bg-forest/50 dark:ring-emerald-400/20"
@@ -93,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="rounded-xl border border-zinc-200 bg-white/80 p-2 text-zinc-600 transition-all duration-300 hover:border-forest hover:text-forest dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white/80 text-zinc-600 transition-colors duration-200 hover:border-forest hover:text-forest dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -123,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={open}
-            className="rounded-xl border border-zinc-200 bg-white/80 p-2 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white/80 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 lg:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

@@ -34,6 +34,12 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip">
+        <a
+          href="#contenido"
+          className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Saltar al contenido
+        </a>
         <Navbar
           navigation={cvData.navigation}
           profile={cvData.profile}
@@ -41,18 +47,22 @@ export const App: React.FC = () => {
           onToggleTheme={() => setIsDark((v) => !v)}
           onPrintCV={handlePrintCV}
         />
-        <main>
-          <Hero profile={cvData.profile} onPrintCV={handlePrintCV} />
-          <About about={cvData.about} />
-          <Projects projects={cvData.projects} />
+        <main id="contenido">
+          <Hero profile={cvData.profile} />
+          <Projects
+            featured={cvData.featuredProject}
+            projects={cvData.projects}
+            filters={cvData.projectFilters}
+          />
           <Services
             services={cvData.services}
             processSteps={cvData.processSteps}
             whatsappUrl={cvData.profile.whatsappUrl}
           />
+          <About about={cvData.about} />
           <Skills skillCategories={cvData.skillCategories} />
           <Education education={cvData.education} />
-          <Contact profile={cvData.profile} onPrintCV={handlePrintCV} />
+          <Contact profile={cvData.profile} />
         </main>
         <Footer profile={cvData.profile} />
       </div>
