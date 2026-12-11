@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Award, Github, Linkedin } from 'lucide-react';
 import { SocialId, SocialLink } from '../../data/cvData';
 
@@ -9,34 +8,46 @@ export const SocialIcon: React.FC<{ id: SocialId; className?: string }> = ({
 }) => {
   switch (id) {
     case 'github':
-      return <Github className={className} />;
+      return <Github className={className} strokeWidth={1.5} />;
     case 'linkedin':
-      return <Linkedin className={className} />;
+      return <Linkedin className={className} strokeWidth={1.5} />;
     case 'credly':
-      return <Award className={className} />;
+      return <Award className={className} strokeWidth={1.5} />;
   }
 };
 
-/** Fila de botones de redes, compartida por Hero y Contact. */
-export const SocialLinks: React.FC<{ socials: SocialLink[]; className?: string }> = ({
+interface SocialLinksProps {
+  socials: SocialLink[];
+  size?: 'default' | 'compact';
+  className?: string;
+}
+
+/** Fila de enlaces sociales compartida por Contact y Footer. */
+export const SocialLinks: React.FC<SocialLinksProps> = ({
   socials,
+  size = 'default',
   className = '',
 }) => (
-  <div className={`flex items-center gap-2.5 ${className}`}>
+  <div className={`flex items-center gap-2 ${className}`}>
     {socials.map((social) => (
-      <motion.a
+      <a
         key={social.id}
         href={social.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={social.label}
         title={social.label}
-        whileHover={{ y: -3, scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
-        className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 transition-colors duration-300 hover:border-forest hover:text-forest dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
+        className={
+          size === 'compact'
+            ? 'inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition-colors duration-150 hover:text-ink-primary active:scale-[0.98]'
+            : 'inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-hairline bg-raised text-ink-secondary transition-[border-color,color,transform] duration-150 hover:border-hairline-strong hover:text-ink-primary active:scale-[0.98]'
+        }
       >
-        <SocialIcon id={social.id} className="h-[18px] w-[18px]" />
-      </motion.a>
+        <SocialIcon
+          id={social.id}
+          className={size === 'compact' ? 'h-4 w-4' : 'h-[18px] w-[18px]'}
+        />
+      </a>
     ))}
   </div>
 );

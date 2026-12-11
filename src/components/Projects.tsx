@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Globe } from 'lucide-react';
+import { ArrowUpRight, Check, Globe } from 'lucide-react';
 import { Project } from '../data/cvData';
-import { GlowCard, Reveal, SectionHeading } from './ui/Motion';
+import { Card, Reveal, SectionHeading, UNSLOP_EASE } from './ui/Motion';
 import { FeaturedVisual, ProjectVisual } from './ui/ProjectVisual';
 import { SocialIcon } from './ui/SocialIcon';
 
@@ -37,41 +37,34 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
   );
 
   return (
-    <section
-      id="proyectos"
-      className="scroll-mt-24 border-t border-zinc-200/70 py-16 dark:border-zinc-800/70 sm:py-20"
-    >
+    <section id="proyectos" className="scroll-mt-24 border-t border-hairline py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="01 · Portafolio"
           title="Proyectos"
-          description="Mi estudio LM Studio y los sitios y sistemas que hemos puesto en producción."
+          description="Mi estudio LM Studio y los sitios y sistemas que hemos puesto en producción"
         />
 
         {/* Tarjeta destacada: LM Studio */}
         <Reveal className="mb-12 print:mb-2">
-          <GlowCard className="border-forest/35 bg-gradient-to-br from-forest/[0.06] via-white to-white p-6 dark:border-emerald-500/30 dark:from-forest/35 dark:via-zinc-900/80 dark:to-zinc-900/70 sm:p-8">
+          <Card className="p-6 sm:p-8">
             <div className="grid items-center gap-8 lg:grid-cols-2 print:block">
               <div className="flex flex-col space-y-4 print:space-y-1">
-                <div className="no-print flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-lg border border-forest/30 bg-forest/10 px-3 py-1 font-mono text-xs font-medium text-forest dark:border-emerald-400/25 dark:bg-forest/50 dark:text-emerald-300">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    {featured.category}
-                  </span>
-                </div>
+                <span className="no-print font-mono text-xs text-ink-muted">
+                  {featured.category}
+                </span>
 
                 <div>
-                  <h3 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl print:text-[11px]">
+                  <h3 className="text-2xl font-medium tracking-[-0.015em] text-ink-primary print:text-[11px] print:font-semibold">
                     {featured.title}
                   </h3>
                   {featured.subtitle && (
-                    <p className="mt-1 text-sm font-semibold text-accent sm:text-base print:text-[10px]">
+                    <p className="mt-1 text-sm font-normal text-ink-secondary print:text-[10px]">
                       {featured.subtitle}
                     </p>
                   )}
                 </div>
 
-                <p className="max-w-prose text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-base print:max-w-none print:text-[9.5px]">
+                <p className="max-w-prose text-sm leading-relaxed text-ink-secondary sm:text-base print:max-w-none print:text-[9.5px]">
                   {featured.description}
                 </p>
 
@@ -80,22 +73,21 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
                     {featured.highlights.map((h) => (
                       <li
                         key={h}
-                        className="flex items-start gap-2 text-sm text-zinc-700 dark:text-zinc-300"
+                        className="flex items-start gap-2 text-sm text-ink-secondary"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
+                          strokeWidth={1.5}
+                        />
                         <span>{h}</span>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                <div className="no-print flex flex-wrap gap-1.5 pt-1">
-                  {featured.stack.map((tech) => (
-                    <span key={tech} className="badge badge-hover">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="no-print pt-1 font-mono text-xs text-ink-muted">
+                  {featured.stack.join(' · ')}
+                </p>
                 <p className="print-only hidden text-[9.5px]">
                   <strong>Tecnologías:</strong> {featured.stack.join(', ')}
                 </p>
@@ -106,11 +98,11 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
                       href={featured.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary"
+                      className="btn-secondary"
                     >
-                      <Globe className="h-4 w-4" />
+                      <Globe className="h-4 w-4 text-ink-secondary" strokeWidth={1.5} />
                       Visitar lmstudiocode.com
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4 text-ink-secondary" strokeWidth={1.5} />
                     </a>
                   </div>
                 )}
@@ -118,14 +110,12 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
 
               <FeaturedVisual />
             </div>
-          </GlowCard>
+          </Card>
         </Reveal>
 
         {/* Barra de filtros */}
         <div className="no-print mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Proyectos entregados
-          </h3>
+          <h3 className="text-base font-medium text-ink-primary">Proyectos entregados</h3>
 
           <div
             role="group"
@@ -140,14 +130,14 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveFilter(tech)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 font-mono text-xs transition-colors duration-200 ${
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border px-4 font-mono text-xs transition-colors duration-150 ${
                     isActive
-                      ? 'border-forest/30 bg-forest/10 font-semibold text-forest dark:border-emerald-400/40 dark:bg-forest/50 dark:text-emerald-300'
-                      : 'border-zinc-200 bg-white text-zinc-600 hover:border-forest/40 hover:text-forest dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-emerald-400/40 dark:hover:text-emerald-300'
+                      ? 'border-hairline-strong bg-accent/15 font-medium text-accent-ink dark:bg-accent/20'
+                      : 'border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink-primary'
                   }`}
                 >
                   <span>{tech}</span>
-                  <span className="opacity-70">{count}</span>
+                  <span className="tabular-nums text-ink-muted">{count}</span>
                 </button>
               );
             })}
@@ -159,50 +149,47 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
         </p>
 
         {/* Grilla filtrable (Pantalla) */}
-        <div className="no-print grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="no-print grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visible.map((project) => (
               <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.97 }}
+                initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2, ease: UNSLOP_EASE }}
                 className="h-full"
               >
-                <GlowCard className="flex h-full flex-col p-4 sm:p-5">
+                <Card className="h-full p-5">
                   <ProjectVisual id={project.id} />
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-accent">{project.category}</span>
-                    {project.viaStudio && (
-                      <span className="badge text-[11px]">vía LM Studio</span>
-                    )}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+                    <span>{project.category}</span>
+                    {project.viaStudio && <span className="font-mono">LM Studio</span>}
                   </div>
 
-                  <h3 className="mt-2 text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                  <h3 className="mt-2 text-base font-medium text-ink-primary">
                     {project.title}
                   </h3>
 
-                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                     {project.description}
                   </p>
 
                   {project.impact && (
-                    <p className="mt-3 flex items-start gap-2 text-sm text-zinc-700 dark:text-zinc-300">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <p className="mt-3 flex items-start gap-2 text-sm text-ink-secondary">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted"
+                        strokeWidth={1.5}
+                      />
                       <span>{project.impact}</span>
                     </p>
                   )}
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 4).map((tech) => (
-                      <span key={tech} className="badge badge-hover">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="mt-4 font-mono text-xs text-ink-muted">
+                    {project.stack.slice(0, 4).join(' · ')}
+                  </p>
 
                   <div className="mt-auto pt-4">
                     {project.liveUrl ? (
@@ -211,11 +198,11 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Ver sitio de ${project.title}`}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-300 px-3.5 font-mono text-xs font-medium text-zinc-800 transition-colors duration-200 hover:border-forest hover:text-forest dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-hairline bg-raised px-4 font-mono text-xs font-medium text-ink-primary transition-colors duration-150 hover:border-hairline-strong active:scale-[0.98]"
                       >
-                        <Globe className="h-3.5 w-3.5" />
+                        <Globe className="h-4 w-4 text-ink-secondary" strokeWidth={1.5} />
                         Ver sitio
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-4 w-4 text-ink-secondary" strokeWidth={1.5} />
                       </a>
                     ) : (
                       project.repoUrl && (
@@ -224,16 +211,19 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Ver ${project.title} en GitHub`}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-zinc-300 px-3.5 font-mono text-xs font-medium text-zinc-800 transition-colors duration-200 hover:border-forest hover:text-forest dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-400/60 dark:hover:text-emerald-300"
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-hairline bg-raised px-4 font-mono text-xs font-medium text-ink-primary transition-colors duration-150 hover:border-hairline-strong active:scale-[0.98]"
                         >
-                          <SocialIcon id="github" className="h-3.5 w-3.5" />
+                          <SocialIcon id="github" className="h-4 w-4 text-ink-secondary" />
                           GitHub
-                          <ArrowUpRight className="h-3.5 w-3.5" />
+                          <ArrowUpRight
+                            className="h-4 w-4 text-ink-secondary"
+                            strokeWidth={1.5}
+                          />
                         </a>
                       )
                     )}
                   </div>
-                </GlowCard>
+                </Card>
               </motion.article>
             ))}
           </AnimatePresence>
@@ -243,8 +233,8 @@ export const Projects: React.FC<ProjectsProps> = ({ featured, projects, filters 
         <ul className="print-only hidden list-disc space-y-0.5 pl-4">
           {projects.map((project) => (
             <li key={project.id} className="text-[9.5px] leading-snug">
-              <strong>{project.title}</strong> ({project.category}) — {project.description}{' '}
-              {project.impact && <span>{project.impact} </span>}
+              <strong>{project.title}</strong> ({project.category}) — {project.description}.{' '}
+              {project.impact && <span>{project.impact}. </span>}
               <span>Stack: {project.stack.join(', ')}.</span>
             </li>
           ))}

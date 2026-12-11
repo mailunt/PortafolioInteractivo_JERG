@@ -22,7 +22,6 @@ export interface Profile {
   username: string;
   location: string;
   email: string;
-  phone: string;
   whatsappUrl: string;
   studioName: string;
   studioUrl: string;
@@ -130,7 +129,6 @@ export const cvData: CVData = {
     username: '@mailunt',
     location: 'Ciudad de México (CDMX), México',
     email: 'milo.rodal@gmail.com',
-    phone: '55 8574 5091',
     whatsappUrl:
       'https://wa.me/525585745091?text=Hola%20Emilio%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto.',
     studioName: 'LM Studio',
@@ -139,7 +137,7 @@ export const cvData: CVData = {
     responseSla: 'Respuesta en menos de 24 horas',
     headline: 'Frontend & Full-Stack Developer · Co-fundador de LM Studio',
     valueProp:
-      'Construyo sitios y sistemas web rápidos para negocios, de la idea a producción.',
+      'Construyo sitios y sistemas web rápidos para negocios, de la idea a producción',
     printHeadline:
       'Estudiante de Ingeniería en Desarrollo de Software | Frontend & Full-Stack Developer · Co-fundador en LM Studio',
     summary:
@@ -183,7 +181,7 @@ export const cvData: CVData = {
     subtitle: 'Software & AI Agency · Co-fundador',
     category: 'Estudio propio',
     description:
-      'Estudio de software e IA en CDMX: sitios, sistemas internos y automatizaciones a la medida.',
+      'Estudio de software e IA en CDMX: sitios, sistemas internos y automatizaciones a la medida',
     highlights: [
       'Trato directo con quienes diseñan y programan',
       'Alcance y costo definidos antes de desarrollar',
@@ -198,8 +196,8 @@ export const cvData: CVData = {
       id: 'mar-consulting',
       title: 'MAR Strategic Consulting',
       category: 'Consultoría estratégica',
-      description: 'Sitio corporativo con escena 3D interactiva.',
-      impact: 'Presencia ejecutiva rápida y enfocada en conversión.',
+      description: 'Sitio corporativo con escena 3D interactiva',
+      impact: 'Presencia ejecutiva rápida y enfocada en conversión',
       stack: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
       liveUrl: 'https://marstrategicconsulting.com/',
       viaStudio: true,
@@ -208,8 +206,8 @@ export const cvData: CVData = {
       id: 'jano-consulting',
       title: 'Jano Consulting',
       category: 'Legal & compliance',
-      description: 'Sitio profesional para firma legal y de cumplimiento.',
-      impact: 'Identidad sobria con 3D ligero y contacto directo.',
+      description: 'Sitio profesional para firma legal y de cumplimiento',
+      impact: 'Identidad sobria con 3D ligero y contacto directo',
       stack: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
       liveUrl: 'https://jano-consulting.vercel.app/',
       viaStudio: true,
@@ -218,8 +216,8 @@ export const cvData: CVData = {
       id: 'zari-logistica',
       title: 'Servicios Logísticos ZARI',
       category: 'Logística internacional',
-      description: 'Sitio de servicios aduanales y transporte internacional.',
-      impact: 'Oferta operativa clara y optimizada para móvil.',
+      description: 'Sitio de servicios aduanales y transporte internacional',
+      impact: 'Oferta operativa clara y optimizada para móvil',
       stack: ['HTML', 'CSS', 'JavaScript'],
       liveUrl: 'https://logisticoszari.vercel.app/',
       viaStudio: true,
@@ -228,8 +226,8 @@ export const cvData: CVData = {
       id: 'cvsmart',
       title: 'CVSmart',
       category: 'Producto · IA',
-      description: 'Plataforma SaaS que evalúa y filtra currículums con IA.',
-      impact: 'En producción con panel administrativo para reclutadores.',
+      description: 'Plataforma SaaS que evalúa y filtra currículums con IA',
+      impact: 'En producción con panel administrativo para reclutadores',
       stack: ['React', 'TypeScript', 'IA', 'Supabase'],
       liveUrl: 'https://cvsmart-production.up.railway.app/',
       viaStudio: true,
@@ -238,8 +236,8 @@ export const cvData: CVData = {
       id: 'powergoms',
       title: 'PowerGoms México',
       category: 'Marca de consumo',
-      description: 'Landing comercial para exhibir producto y marca.',
-      impact: 'Interfaz modular en React y TypeScript.',
+      description: 'Landing comercial para exhibir producto y marca',
+      impact: 'Interfaz modular en React y TypeScript',
       stack: ['React', 'TypeScript', 'Tailwind CSS'],
       liveUrl: 'https://powergoms-mx.vercel.app/',
       viaStudio: true,
@@ -249,8 +247,8 @@ export const cvData: CVData = {
       title: 'Lucky Track',
       category: 'Ingeniería · Full-Stack',
       description:
-        'Control de asistencia con códigos QR dinámicos anti-suplantación.',
-      impact: '32 pruebas unitarias automatizadas con Jest.',
+        'Control de asistencia con códigos QR dinámicos anti-suplantación',
+      impact: '32 pruebas unitarias automatizadas con Jest',
       stack: ['Node.js', 'Express', 'SQLite', 'Jest'],
       repoUrl: 'https://github.com/mailunt',
     },
@@ -263,21 +261,21 @@ export const cvData: CVData = {
       id: 'landing-pages',
       title: 'Landing Pages & Desarrollo Web',
       description:
-        'Sitios de presentación rápidos y aplicaciones web construidas alrededor de los procesos reales de tu negocio o marca personal.',
+        'Sitios de presentación rápidos y aplicaciones web construidas alrededor de los procesos reales de tu negocio o marca personal',
       icon: 'layout',
     },
     {
       id: 'digitalizacion',
       title: 'Automatización & Digitalización (QR / IA)',
       description:
-        'Conexión de herramientas para eliminar tareas manuales, menús digitales QR/NFC y optimización de perfiles en Google Maps.',
+        'Conexión de herramientas para eliminar tareas manuales, menús digitales QR/NFC y optimización de perfiles en Google Maps',
       icon: 'qr',
     },
     {
       id: 'soporte',
       title: 'Soluciones a Medida & Soporte TI',
       description:
-        'Software específico cuando ninguna herramienta comercial cubre tu operación, además de mantenimiento y optimización de sistemas.',
+        'Software específico cuando ninguna herramienta comercial cubre tu operación, además de mantenimiento y optimización de sistemas',
       icon: 'wrench',
     },
   ],
@@ -287,25 +285,25 @@ export const cvData: CVData = {
       step: '01',
       title: 'Descubrimiento',
       description:
-        'Revisamos tu operación para detectar dónde se pierde tiempo y qué conviene resolver primero.',
+        'Revisamos tu operación para detectar dónde se pierde tiempo y qué conviene resolver primero',
     },
     {
       step: '02',
       title: 'Diseño',
       description:
-        'Definimos alcance, arquitectura y costo antes de empezar a programar, para avanzar con claridad.',
+        'Definimos alcance, arquitectura y costo antes de empezar a programar, para avanzar con claridad',
     },
     {
       step: '03',
       title: 'Desarrollo',
       description:
-        'Construimos mediante entregas semanales funcionales para revisar avances y ajustar el rumbo a tiempo.',
+        'Construimos mediante entregas semanales funcionales para revisar avances y ajustar el rumbo a tiempo',
     },
     {
       step: '04',
       title: 'Lanzamiento',
       description:
-        'Publicamos en producción, monitoreamos con usuarios reales y damos mantenimiento continuo.',
+        'Publicamos en producción, monitoreamos con usuarios reales y damos mantenimiento continuo',
     },
   ],
 
