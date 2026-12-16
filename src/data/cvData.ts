@@ -94,8 +94,29 @@ export interface Certification {
   issuer: string;
 }
 
+export interface HighSchool {
+  program: string;
+  institution: string;
+  period: string;
+}
+
+export interface ExtracurricularActivity {
+  id: string;
+  title: string;
+  organization: string;
+  period: string;
+  bullets: string[];
+  tools: string[];
+}
+
+export interface LanguageItem {
+  language: string;
+  level: string;
+}
+
 export interface Education {
   degree: Degree;
+  highSchool: HighSchool;
   certifications: Certification[];
   credlyUrl: string;
 }
@@ -107,6 +128,8 @@ export interface CVData {
   featuredProject: Project;
   projects: Project[];
   projectFilters: string[];
+  extracurriculars: ExtracurricularActivity[];
+  languages: LanguageItem[];
   services: Service[];
   processSteps: ProcessStep[];
   skillCategories: SkillCategory[];
@@ -127,7 +150,7 @@ export const cvData: CVData = {
     fullName: 'José Emilio Rodal Galicia',
     shortName: 'José Emilio Rodal',
     username: '@mailunt',
-    location: 'Ciudad de México (CDMX), México',
+    location: 'Ciudad de México (Azcapotzalco)',
     email: 'milo.rodal@gmail.com',
     whatsappUrl:
       'https://wa.me/525585745091?text=Hola%20Emilio%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto.',
@@ -141,7 +164,7 @@ export const cvData: CVData = {
     printHeadline:
       'Estudiante de Ingeniería en Desarrollo de Software | Frontend & Full-Stack Developer · Co-fundador en LM Studio',
     summary:
-      'Construyo interfaces web limpias, modernas y responsivas con React y TypeScript, respaldadas por arquitectura backend, bases de datos y automatización. Co-fundador de LM Studio, con enfoque en Desarrollo Frontend, Inteligencia Artificial y Ciberseguridad.',
+      'Estudiante de Ingeniería en Desarrollo de Software (próximo a 4to semestre en Universidad Tecmilenio) enfocado en prácticas profesionales o rol junior en Desarrollo Frontend, Full-Stack, Inteligencia Artificial o Ciberseguridad. Cofundador de LM Studio, donde desarrollo sitios web en producción y trato directamente con clientes; complementado con proyectos propios con pruebas automatizadas y creación de contenido digital.',
     focusAreas: ['IA', 'Ciberseguridad', 'Frontend'],
     mainStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Java', 'Python'],
     metrics: [
@@ -256,6 +279,25 @@ export const cvData: CVData = {
 
   projectFilters: ['React', 'Three.js', 'IA', 'Node.js'],
 
+  extracurriculars: [
+    {
+      id: 'linaje-escogido',
+      title: 'Creador de Contenido Digital y Desarrollo Web (Servicio comunitario)',
+      organization: 'Instagram @iclinaje_escogido',
+      period: 'Septiembre 2026 – Actualidad',
+      bullets: [
+        'Diseñé y publiqué carruseles, posts y reels para la comunidad digital utilizando Canva',
+        'Desarrollo actualmente la página web oficial de la comunidad',
+      ],
+      tools: ['Canva', 'Diseño de contenido', 'Desarrollo web'],
+    },
+  ],
+
+  languages: [
+    { language: 'Español', level: 'Nativo' },
+    { language: 'Inglés', level: 'Avanzado (C1 estimado; certificaciones Cambridge KET y PET)' },
+  ],
+
   services: [
     {
       id: 'landing-pages',
@@ -353,24 +395,34 @@ export const cvData: CVData = {
       degree: 'Ingeniería en Desarrollo de Software',
       institution: 'Universidad Tecmilenio',
       campus: 'Campus Ferrería',
-      period: '2025 – Actualidad',
-      status: '3er Semestre',
+      period: 'Agosto 2025 – Junio 2029 (estimado)',
+      status: 'Próximo a 4to semestre (3er semestre concluido)',
+    },
+    highSchool: {
+      program: 'Preparatoria (estudios regulares, sin pausas)',
+      institution: 'Universidad Tecmilenio',
+      period: 'Agosto 2022 – Junio 2025',
     },
     certifications: [
       {
+        id: 'mendix',
+        title: 'Mendix Academy (Desarrollo Low-Code)',
+        issuer: 'Mendix Academy · 2026',
+      },
+      {
         id: 'linux',
         title: 'Administración de Sistemas Linux',
-        issuer: 'Red Hat Academy',
+        issuer: 'Red Hat Academy · 2025 – 2026',
       },
       {
         id: 'oracle',
         title: 'Modelado y Bases de Datos',
-        issuer: 'Oracle Academy',
+        issuer: 'Oracle Academy · 2025 – 2026',
       },
       {
         id: 'agile',
         title: 'Metodologías Ágiles (Scrum y Kanban)',
-        issuer: 'Insignia digital',
+        issuer: 'Insignia digital (Credly) · 2025 – 2026',
       },
     ],
     credlyUrl: 'https://www.credly.com/users/jose-emilio-rodal-galicia',

@@ -10,6 +10,7 @@ import { Skills } from './components/Skills';
 import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { PrintableCV } from './components/PrintableCV';
 
 export const App: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -33,10 +34,10 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip print:min-h-0 print:overflow-visible">
+      <div className="no-print relative min-h-screen overflow-x-clip">
         <a
           href="#contenido"
-          className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Saltar al contenido
         </a>
@@ -65,6 +66,7 @@ export const App: React.FC = () => {
         </main>
         <Footer profile={cvData.profile} />
       </div>
+      <PrintableCV data={cvData} />
     </MotionConfig>
   );
 };
