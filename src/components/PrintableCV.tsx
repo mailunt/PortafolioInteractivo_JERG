@@ -170,7 +170,7 @@ export const PrintableCV: React.FC<PrintableCVProps> = ({ data }) => {
         <h2 className="border-b border-zinc-900 pb-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-950">
           Cursos y certificaciones
         </h2>
-        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[9px] leading-[1.32]">
+        <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-0.5 pl-4 list-disc text-[8.5px] leading-[1.28]">
           {education.certifications.map((c) => (
             <li key={c.id}>
               <strong>{c.title}</strong> — {c.issuer}

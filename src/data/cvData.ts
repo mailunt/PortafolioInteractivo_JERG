@@ -171,7 +171,7 @@ export const cvData: CVData = {
     metrics: [
       { label: 'Sitios para clientes', value: 4 },
       { label: 'Proyectos publicados', value: 7 },
-      { label: 'Certificaciones', value: 5 },
+      { label: 'Certificaciones', value: 9 },
       { label: 'Pruebas unitarias', value: 32 },
     ],
     socials: [
@@ -411,18 +411,38 @@ export const cvData: CVData = {
       {
         id: 'efset',
         title: 'EF SET English Certificate (C2 Proficient — 79/100)',
-        issuer: 'EF SET · Diciembre 2026',
+        issuer: 'EF SET · Dic 2026',
         url: 'https://cert.efset.org/en/NgBaTE',
       },
       {
         id: 'mendix',
-        title: 'Mendix Academy (Desarrollo Low-Code)',
-        issuer: 'Mendix Academy · 2026',
+        title: 'Mendix Rapid Developer Certification (#116296)',
+        issuer: 'Mendix · Nov 2026',
+      },
+      {
+        id: 'cisco-ds',
+        title: 'Introduction to Data Science',
+        issuer: 'Cisco Networking Academy · May 2026',
       },
       {
         id: 'linux',
-        title: 'Administración de Sistemas Linux',
-        issuer: 'Red Hat Academy · 2025 – 2026',
+        title: 'Red Hat System Administration I (RH124 - RHA) - Ver. 10',
+        issuer: 'Red Hat Academy · Feb 2026',
+      },
+      {
+        id: 'ibm-r',
+        title: 'R for Data Science',
+        issuer: 'IBM · Nov 2025',
+      },
+      {
+        id: 'aws-cloud',
+        title: 'AWS Academy Graduate - Cloud Foundations',
+        issuer: 'Amazon Web Services · Sep 2025',
+      },
+      {
+        id: 'cisco-py',
+        title: 'Python Essentials 1',
+        issuer: 'Cisco Networking Academy · Sep 2025',
       },
       {
         id: 'oracle',
