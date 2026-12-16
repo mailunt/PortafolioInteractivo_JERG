@@ -42,9 +42,21 @@ export const Education: React.FC<{ education: EducationData }> = ({ education })
                     key={c.id}
                     className="print-flat flex flex-wrap items-baseline justify-between gap-2 rounded-lg border border-hairline bg-raised px-4 py-3 print:list-item"
                   >
-                    <span className="text-sm font-medium text-ink-primary print:text-[9.5px]">
-                      {c.title}
-                    </span>
+                    {c.url ? (
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-primary transition-colors duration-150 hover:text-accent-ink print:text-[9.5px]"
+                      >
+                        <span>{c.title}</span>
+                        <ExternalLink className="no-print h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} />
+                      </a>
+                    ) : (
+                      <span className="text-sm font-medium text-ink-primary print:text-[9.5px]">
+                        {c.title}
+                      </span>
+                    )}
                     <span className="hidden text-[9.5px] print:inline"> — </span>
                     <span className="font-mono text-xs text-ink-muted print:font-sans print:text-[9.5px]">
                       {c.issuer}

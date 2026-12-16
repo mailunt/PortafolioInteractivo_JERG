@@ -92,6 +92,7 @@ export interface Certification {
   id: string;
   title: string;
   issuer: string;
+  url?: string;
 }
 
 export interface HighSchool {
@@ -170,7 +171,7 @@ export const cvData: CVData = {
     metrics: [
       { label: 'Sitios para clientes', value: 4 },
       { label: 'Proyectos publicados', value: 7 },
-      { label: 'Certificaciones', value: 3 },
+      { label: 'Certificaciones', value: 5 },
       { label: 'Pruebas unitarias', value: 32 },
     ],
     socials: [
@@ -295,7 +296,10 @@ export const cvData: CVData = {
 
   languages: [
     { language: 'Español', level: 'Nativo' },
-    { language: 'Inglés', level: 'Avanzado (C1 estimado; certificaciones Cambridge KET y PET)' },
+    {
+      language: 'Inglés',
+      level: 'C2 Proficient (EF SET 79/100 — cert.efset.org/NgBaTE; Cambridge KET y PET)',
+    },
   ],
 
   services: [
@@ -404,6 +408,12 @@ export const cvData: CVData = {
       period: 'Agosto 2022 – Junio 2025',
     },
     certifications: [
+      {
+        id: 'efset',
+        title: 'EF SET English Certificate (C2 Proficient — 79/100)',
+        issuer: 'EF SET · Diciembre 2026',
+        url: 'https://cert.efset.org/en/NgBaTE',
+      },
       {
         id: 'mendix',
         title: 'Mendix Academy (Desarrollo Low-Code)',
